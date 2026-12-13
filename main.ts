@@ -14,12 +14,13 @@ import { join } from 'node:path';
 
 const BOT_DIR = process.env.MAKEFUN_BOT_DIR ?? '/bot';
 const OUTPUT_DIR = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+const POSTS_FILE = 'POSTS.json';
 
 mkdirSync(OUTPUT_DIR, { recursive: true });
 try {
-  copyFileSync(join(BOT_DIR, 'POSTS.json'), join(OUTPUT_DIR, 'POSTS.json'));
+  copyFileSync(join(BOT_DIR, POSTS_FILE), join(OUTPUT_DIR, POSTS_FILE));
 } catch (err) {
-  console.error(`POSTS.json could not be copied from ${BOT_DIR}: ${(err as Error).message}`);
+  console.error(`${POSTS_FILE} could not be copied from ${BOT_DIR}: ${(err as Error).message}`);
   process.exit(1);
 }
-console.log('POSTS.json copied to ' + join(OUTPUT_DIR, 'POSTS.json'));
+console.log(`${POSTS_FILE} copied to ${join(OUTPUT_DIR, POSTS_FILE)}`);
